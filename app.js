@@ -1,4 +1,4 @@
-const API_BASE = (window.SUBTITLE_API_URL || "").replace(/\/$/, "");
+const API_BASE = (window.SUBTITLE_API_URL || "http://localhost:8000").replace(/\/$/, "");
 const tools = {
  reader:{title:"Subtitle Reader",crumb:"SUBTITLE READER",heading:"Extract subtitles from your video",description:"Find available subtitle tracks and export them as SRT or WebVTT.",accept:"video/*",button:"Extract subtitle tracks",endpoint:"/api/reader/extract"},
  generator:{title:"AI Subtitle Generator",crumb:"AI GENERATOR",heading:"Turn speech into subtitles",description:"Generate timed subtitles from spoken audio using open-source speech recognition.",accept:"video/*,audio/*",button:"Generate subtitles",endpoint:"/api/generator"},
