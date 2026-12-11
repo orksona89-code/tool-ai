@@ -28,7 +28,7 @@
       <section class="workspace">
         <div class="panel upload-panel">
           <div class="panel-head"><div><span class="panel-kicker">INPUT FILE</span><h3>Upload your media</h3></div><span class="file-icon">⇧</span></div>
-          <label class="dropzone" for="media-file"><span class="upload-symbol">↑</span><strong>Drop a video or subtitle file here</strong><span>or <u>browse files</u></span><small>Video: MP4, MOV, MKV, WEBM • Subtitle: SRT, VTT, ASS</small></label>
+          <label class="dropzone" id="dropzone" for="media-file"><span class="upload-symbol">↑</span><strong>Drop a video or subtitle file here</strong><span>or <u>browse files</u></span><small>Video: MP4, MOV, MKV, WEBM • Subtitle: SRT, VTT, ASS</small></label>
           <input id="media-file" type="file" accept="video/*,.srt,.vtt,.ass,.ssa" hidden />
           <div class="selected-file" id="selected-file">No file selected</div>
           <div id="tool-options" class="options"></div>
@@ -44,7 +44,7 @@
       <footer>AI Subtitle Studio <span>•</span> Built with open-source tools <span>•</span> <a href="https://github.com/orksona89-code/tool-ai">View source</a></footer>
     </main>
   </div>
-  <script>window.SUBTITLE_API_URL = "";</script>
+  <script>window.SUBTITLE_API_URL = ""; // Set this to the public HTTPS FastAPI URL when backend hosting is ready.</script>
   <script src="/app.js"></script>
 </body>
 </html>
