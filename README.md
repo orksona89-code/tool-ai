@@ -1,21 +1,27 @@
 # AI Subtitle Studio
 
-An open-source, web-based subtitle toolkit with five core workflows:
+A web-based, open-source subtitle toolkit with five workflows:
 
-1. Subtitle Reader — inspect and extract subtitle tracks from video files.
-2. AI Subtitle Generator — transcribe speech into SRT/VTT using Faster-Whisper.
-3. Subtitle Translator — translate SRT/VTT while preserving timestamps.
-4. OCR Subtitle — detect burned-in text from video frames using PaddleOCR.
-5. Subtitle Burner — render subtitles into video with FFmpeg.
+1. **Subtitle Reader** — inspect and extract embedded subtitle tracks from video.
+2. **AI Subtitle Generator** — create timed SRT subtitles with Faster-Whisper.
+3. **Subtitle Translator** — translate subtitle text with Argos Translate while preserving timestamps.
+4. **Video OCR** — detect visible text from sampled frames with PaddleOCR and generate approximate SRT timing.
+5. **Subtitle Burner** — permanently render subtitle files into MP4 with FFmpeg.
+
+## Live website
+
+Cloudflare Pages project: https://ai-subtitle-studio-dxx.pages.dev
 
 ## Architecture
 
-- `frontend/`: Next.js web interface, deployable as a static site on Cloudflare Pages.
-- `backend/`: Python FastAPI service for media processing. It requires Python, FFmpeg, and model dependencies; it is not hosted inside Cloudflare Pages.
+- Root files `index.html`, `styles.css`, `app.js`: static frontend deployed on Cloudflare Pages.
+- `backend/`: Python FastAPI media API. This must run on a separate Python host with FFmpeg and the AI models installed.
 
-## Local development
+Cloudflare Pages hosts the website, not the Python AI workloads. The API URL is configured in `index.html` as `window.SUBTITLE_API_URL`. Set it to the public HTTPS origin of the backend, without a trailing slash.
 
-Backend setup:
+## Local backend setup
+
+Requires Python 3.10+ and FFmpeg/ffprobe.
 
 ```bash
 cd backend
@@ -23,23 +29,37 @@ python -m venv .venv
 # Windows: .venv\\Scripts\\activate
 # macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
+uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
 
-Frontend setup:
+API health check: `http://localhost:8000/health`  
+Interactive API docs: `http://localhost:8000/docs`
 
-```bash
-cd frontend
-npm install
-npm run dev
-```
+For local frontend testing, set `window.SUBTITLE_API_URL = "http://localhost:8000"` in `index.html`.
 
-Set `NEXT_PUBLIC_API_URL` to the reachable FastAPI backend URL. For local development use `http://localhost:8000`.
+## API keys and model setup
 
-## Deployment
+The current stack uses open-source local models and does **not** require paid API keys:
+- Faster-Whisper downloads its speech model the first time it is selected.
+- Argos Translate automatically downloads a matching translation package on first use when available. The source/target pair must exist in the Argos package index.
+- PaddleOCR downloads its OCR model on first use.
+- FFmpeg/ffprobe must be installed on the backend host.
 
-The frontend can be deployed to Cloudflare Pages. The Python media-processing backend must run separately on a machine or host that supports FFmpeg and the required AI models. A public deployment also requires a publicly reachable backend URL and appropriate upload limits, CORS, and file cleanup policies.
+Initial model downloads and CPU inference can take time. The first run may be slower than later runs.
+
+## Backend environment
+
+- `CORS_ORIGINS`: comma-separated allowed website origins. Set to the exact Cloudflare Pages URL before production.
+- `MAX_UPLOAD_BYTES`: maximum upload size (default 500 MB).
+- `WHISPER_DEVICE`: defaults to `cpu`.
+- `WHISPER_COMPUTE_TYPE`: defaults to `int8`.
+
+## Important deployment notes
+
+A public API host is still required. A static Cloudflare Pages deployment cannot execute Python, Whisper, PaddleOCR, or FFmpeg. Do not expose a local `localhost` API as the production API. Use a trusted Python container host with adequate RAM, CPU, disk space and request timeouts.
+
+The current download tokens are held in process memory and output files are temporary. Use one backend instance or shared storage if scaling to multiple instances. Add authentication, rate limiting, malware scanning, and stricter upload controls before accepting public uploads.
 
 ## License
 
-MIT (to be added with the project license file).
+MIT
