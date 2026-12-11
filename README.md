@@ -17,7 +17,11 @@ Cloudflare Pages project: https://ai-subtitle-studio-dxx.pages.dev
 - Root files `index.html`, `styles.css`, `app.js`: static frontend deployed on Cloudflare Pages.
 - `backend/`: Python FastAPI media API. This must run on a separate Python host with FFmpeg and the AI models installed.
 
-Cloudflare Pages hosts the website, not the Python AI workloads. The API URL is configured in `index.html` as `window.SUBTITLE_API_URL`. Set it to the public HTTPS origin of the backend, without a trailing slash.
+Cloudflare Pages hosts the website, not the Python AI workloads. The API URL is configured in `index.html` as `window.SUBTITLE_API_URL`. Default personal mode points to `http://localhost:8000`. This means the website is public, but each person must run their own backend on their own computer to use AI/media features. To serve multiple users publicly, deploy the Python API to a separate host and change the value to that public HTTPS origin.
+
+## Free personal mode (Windows)
+
+The website is hosted publicly, but the AI/media API can run on your own Windows PC at no hosting cost. Download/install Python 3.11 and FFmpeg, then run `backend\\setup_windows.bat` once. After setup, run `backend\\start_windows.bat` whenever you want to use the website. Keep the terminal window open while processing. The API runs on your own computer; other website visitors cannot use your local API.
 
 ## Local backend setup
 
