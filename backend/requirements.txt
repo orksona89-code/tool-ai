@@ -1,1 +1,7 @@
-fastapi>=0.115,<1.0\nuvicorn[standard]>=0.30,<1.0\npython-multipart>=0.0.9\nfaster-whisper>=1.0\npaddleocr>=2.7\npaddlepaddle>=2.6\nargostranslate>=1.9\n
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.9
+faster-whisper>=1.0
+paddleocr>=2.7,<3.0
+paddlepaddle>=2.6,<3.0
+argostranslate>=1.9
