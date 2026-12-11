@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI Subtitle Studio — extract, generate, translate, recognize and burn subtitles." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>AI Subtitle Studio</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark">S</span><span>Subtitle<span class="muted">Studio</span><small>AI VIDEO WORKSPACE</small></span></a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav id="tool-nav">
+        <button class="nav-item active" data-tool="reader"><span>▤</span> Subtitle Reader</button>
+        <button class="nav-item" data-tool="generator"><span>✦</span> AI Generator</button>
+        <button class="nav-item" data-tool="translator"><span>文</span> Translator</button>
+        <button class="nav-item" data-tool="ocr"><span>▣</span> Video OCR</button>
+        <button class="nav-item" data-tool="burner"><span>▶</span> Subtitle Burner</button>
+      </nav>
+      <div class="sidebar-bottom"><span class="status-dot"></span> Open-source workspace <small>Free tools • Local processing API</small></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><span class="eyebrow">VIDEO TOOLKIT / <span id="crumb">SUBTITLE READER</span></span><h1 id="page-title">Subtitle Reader</h1></div><div class="top-actions"><span class="pill"><i></i> API <b id="api-status">Checking…</b></span><a class="github-link" href="https://github.com/orksona89-code/tool-ai" target="_blank" rel="noreferrer">GitHub ↗</a></div></header>
+      <section class="intro"><div><h2 id="tool-heading">Extract subtitles from your video</h2><p id="tool-description">Find available subtitle tracks and export them as SRT or WebVTT.</p></div><div class="step-chip">01 <span>/ 05</span></div></section>
+      <section class="workspace">
+        <div class="panel upload-panel">
+          <div class="panel-head"><div><span class="panel-kicker">INPUT FILE</span><h3>Upload your media</h3></div><span class="file-icon">⇧</span></div>
+          <label class="dropzone" for="media-file"><span class="upload-symbol">↑</span><strong>Drop a video or subtitle file here</strong><span>or <u>browse files</u></span><small>Video: MP4, MOV, MKV, WEBM • Subtitle: SRT, VTT, ASS</small></label>
+          <input id="media-file" type="file" accept="video/*,.srt,.vtt,.ass,.ssa" hidden />
+          <div class="selected-file" id="selected-file">No file selected</div>
+          <div id="tool-options" class="options"></div>
+          <button class="primary-button" id="run-button">Choose a file to begin <span>→</span></button>
+          <p class="privacy-note">Your file is sent to the configured processing API. Avoid uploading private or sensitive videos to an untrusted server.</p>
+        </div>
+        <div class="panel result-panel">
+          <div class="panel-head"><div><span class="panel-kicker">OUTPUT</span><h3 id="result-title">Your results appear here</h3></div><span class="result-icon">⌁</span></div>
+          <div class="empty-state" id="empty-state"><div class="empty-art"><span>CC</span><i>✦</i></div><strong>Ready when you are</strong><p>Choose a tool, upload your file and start processing. Your output will appear in this panel.</p></div>
+          <div id="result" class="result-content" hidden></div>
+        </div>
+      </section>
+      <footer>AI Subtitle Studio <span>•</span> Built with open-source tools <span>•</span> <a href="https://github.com/orksona89-code/tool-ai">View source</a></footer>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
